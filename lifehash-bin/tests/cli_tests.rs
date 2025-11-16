@@ -1,4 +1,5 @@
-use lifehash_lib::{run, Either, Version};
+use lifehash_bin::Either;
+use lifehash_lib::Version;
 use std::path::PathBuf;
 
 #[test]
@@ -16,7 +17,7 @@ fn test_parse_cli_from_hex() {
         "--out-file",
         "output.png",
     ];
-    let runtime_args = lifehash_lib::parse_cli_from(args).expect("Failed to parse CLI args");
+    let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
     assert_eq!(runtime_args.use_alpha, false);
     assert_eq!(runtime_args.version, Version::Version2);
@@ -47,7 +48,7 @@ fn test_parse_cli_from_invalid_hex() {
         "--out-file",
         "output.png",
     ];
-    assert!(lifehash_lib::parse_cli_from(args).is_err());
+    assert!(lifehash_bin::parse_cli_from(args).is_err());
 }
 
 #[test]
@@ -63,8 +64,8 @@ fn test_parse_cli_from_invalid_module_size() {
         "--lh-version",
         "2",
     ];
-    let runtime_args = lifehash_lib::parse_cli_from(args).expect("Failed to parse CLI args");
-    assert!(run(runtime_args).is_err());
+    let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
+    assert!(lifehash_bin::run(runtime_args).is_err());
 }
 
 #[test]
@@ -82,7 +83,7 @@ fn test_parse_cli_vcersion_1() {
         "--out-file",
         "output.png",
     ];
-    let runtime_args = lifehash_lib::parse_cli_from(args).expect("Failed to parse CLI args");
+    let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
     assert_eq!(runtime_args.use_alpha, false);
     assert_eq!(runtime_args.version, Version::Version1);
@@ -112,7 +113,7 @@ fn test_parse_cli_vcersion_3() {
         "--out-file",
         "output.png",
     ];
-    let runtime_args = lifehash_lib::parse_cli_from(args).expect("Failed to parse CLI args");
+    let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
     assert_eq!(runtime_args.use_alpha, false);
     assert_eq!(runtime_args.version, Version::Detailed);
@@ -142,7 +143,7 @@ fn test_parse_cli_vcersion_4() {
         "--out-file",
         "output.png",
     ];
-    let runtime_args = lifehash_lib::parse_cli_from(args).expect("Failed to parse CLI args");
+    let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
     assert_eq!(runtime_args.use_alpha, false);
     assert_eq!(runtime_args.version, Version::Fiducial);
@@ -172,7 +173,7 @@ fn test_parse_cli_vcersion_5() {
         "--out-file",
         "output.png",
     ];
-    let runtime_args = lifehash_lib::parse_cli_from(args).expect("Failed to parse CLI args");
+    let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
     assert_eq!(runtime_args.use_alpha, false);
     assert_eq!(runtime_args.version, Version::GrayscaleFiducial);
@@ -212,7 +213,7 @@ fn test_parse_cli_from_file() {
         "--out-file",
         "output.png",
     ];
-    let runtime_args = lifehash_lib::parse_cli_from(args).expect("Failed to parse CLI args");
+    let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
     assert_eq!(runtime_args.use_alpha, false);
     assert_eq!(runtime_args.version, Version::Version2);
