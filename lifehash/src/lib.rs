@@ -66,8 +66,12 @@ pub struct Image {
 
 pub fn save_image(bitmap: &Image, filename: &Path) -> Result<(), Error> {
     let file = File::create(filename)?;
-    let buffer = BufWriter::new(file);
-    let mut png = png::Encoder::new(buffer, bitmap.width as u32, bitmap.height as u32);
+    let mut buffer = BufWriter::new(file);
+    encode_image(bitmap, &mut buffer)
+}
+
+pub fn encode_image<W: io::Write>(bitmap: &Image, writer: &mut W) -> Result<(), Error> {
+    let mut png = png::Encoder::new(writer, bitmap.width as u32, bitmap.height as u32);
     if bitmap.channels == 4 {
         png.set_color(ColorType::Rgba);
     } else {
