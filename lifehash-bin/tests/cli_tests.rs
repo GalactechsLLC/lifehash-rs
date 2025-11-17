@@ -224,7 +224,7 @@ fn test_parse_cli_from_file() {
             panic!("Expected file input to produce string");
         }
         Either::Left(string) => {
-            assert_eq!(string, file_content.to_string());
+            assert_eq!(string, file_content.as_bytes());
         }
     }
 }
