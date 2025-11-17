@@ -19,16 +19,16 @@ pub fn save_image(bitmap: &Image, filename: &Path) -> Result<(), Error> {
     encode_image(bitmap, &mut buffer)
 }
 
-pub enum Either<T, U> {
-    Left(T),
-    Right(U),
+pub enum Data {
+    Binary(Vec<u8>),
+    Digest(Vec<u8>),
 }
 
 pub struct RuntimeArgs {
     pub module_size: u8,
     pub use_alpha: bool,
     pub version: Version,
-    pub input: Either<Vec<u8>, Vec<u8>>,
+    pub input: Data,
     pub output_file: PathBuf,
 }
 
@@ -71,32 +71,32 @@ pub fn parse_cli() -> Result<RuntimeArgs, Error> {
     parse_cli_from(std::env::args())
 }
 
-fn parse_input(cli: &Cli) -> Result<Either<Vec<u8>, Vec<u8>>, Error> {
+fn parse_input(cli: &Cli) -> Result<Data, Error> {
     if let Some(input) = &cli.input_file {
         let mut buf = Vec::new();
         let mut file = File::open(input)?;
         file.read_to_end(&mut buf)?;
-        Ok(Either::Left(buf))
+        Ok(Data::Binary(buf))
     } else if let Some(hex) = &cli.hex {
         hex::decode(hex)
-            .map(Either::Right)
+            .map(Data::Digest)
             .map_err(|e| Error::new(ErrorKind::InvalidData, format!("failed to decode hex: {e}")))
     } else {
         let mut buf = Vec::new();
         io::stdin().read_to_end(&mut buf)?;
-        Ok(Either::Left(buf))
+        Ok(Data::Binary(buf))
     }
 }
 
 pub fn run(args: RuntimeArgs) -> Result<(), Error> {
     let (image, _) = match args.input {
-        Either::Left(input) => from_data(
+        Data::Binary(input) => from_data(
             &input,
             args.version,
             args.module_size as usize,
             args.use_alpha,
         )?,
-        Either::Right(input) => from_digest(
+        Data::Digest(input) => from_digest(
             &input,
             args.version,
             args.module_size as usize,

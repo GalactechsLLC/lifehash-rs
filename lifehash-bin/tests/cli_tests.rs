@@ -1,4 +1,4 @@
-use lifehash_bin::Either;
+use lifehash_bin::Data;
 use lifehash_lib::Version;
 use std::path::PathBuf;
 
@@ -24,10 +24,10 @@ fn test_parse_cli_from_hex() {
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
     match runtime_args.input {
-        Either::Right(ref bytes) => {
-            assert_eq!(bytes, &vec![1, 2, 3]);
+        Data::Digest(bytes) => {
+            assert_eq!(bytes, &[1, 2, 3]);
         }
-        Either::Left(_) => {
+        Data::Binary(_) => {
             panic!("Expected hex input to produce bytes");
         }
     }
@@ -90,10 +90,10 @@ fn test_parse_cli_vcersion_1() {
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
     match runtime_args.input {
-        Either::Right(ref bytes) => {
-            assert_eq!(bytes, &vec![1, 2, 3]);
+        Data::Digest(bytes) => {
+            assert_eq!(bytes, &[1, 2, 3]);
         }
-        Either::Left(_) => {
+        Data::Binary(_) => {
             panic!("Expected hex input to produce bytes");
         }
     }
@@ -120,10 +120,10 @@ fn test_parse_cli_vcersion_3() {
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
     match runtime_args.input {
-        Either::Right(ref bytes) => {
-            assert_eq!(bytes, &vec![1, 2, 3]);
+        Data::Digest(bytes) => {
+            assert_eq!(bytes, &[1, 2, 3]);
         }
-        Either::Left(_) => {
+        Data::Binary(_) => {
             panic!("Expected hex input to produce bytes");
         }
     }
@@ -150,10 +150,10 @@ fn test_parse_cli_vcersion_4() {
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
     match runtime_args.input {
-        Either::Right(ref bytes) => {
-            assert_eq!(bytes, &vec![1, 2, 3]);
+        Data::Digest(bytes) => {
+            assert_eq!(bytes, &[1, 2, 3]);
         }
-        Either::Left(_) => {
+        Data::Binary(_) => {
             panic!("Expected hex input to produce bytes");
         }
     }
@@ -180,10 +180,10 @@ fn test_parse_cli_vcersion_5() {
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
     match runtime_args.input {
-        Either::Right(ref bytes) => {
-            assert_eq!(bytes, &vec![1, 2, 3]);
+        Data::Digest(bytes) => {
+            assert_eq!(bytes, &[1, 2, 3]);
         }
-        Either::Left(_) => {
+        Data::Binary(_) => {
             panic!("Expected hex input to produce bytes");
         }
     }
@@ -220,10 +220,10 @@ fn test_parse_cli_from_file() {
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
     match runtime_args.input {
-        Either::Right(_) => {
+        Data::Digest(_) => {
             panic!("Expected file input to produce string");
         }
-        Either::Left(string) => {
+        Data::Binary(string) => {
             assert_eq!(string, file_content.as_bytes());
         }
     }
