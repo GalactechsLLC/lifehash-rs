@@ -19,7 +19,7 @@ fn test_parse_cli_from_hex() {
     ];
     let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
-    assert_eq!(runtime_args.use_alpha, false);
+    assert!(!runtime_args.use_alpha);
     assert_eq!(runtime_args.version, Version::Version2);
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
@@ -85,7 +85,7 @@ fn test_parse_cli_vcersion_1() {
     ];
     let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
-    assert_eq!(runtime_args.use_alpha, false);
+    assert!(!runtime_args.use_alpha);
     assert_eq!(runtime_args.version, Version::Version1);
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
@@ -115,7 +115,7 @@ fn test_parse_cli_vcersion_3() {
     ];
     let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
-    assert_eq!(runtime_args.use_alpha, false);
+    assert!(!runtime_args.use_alpha);
     assert_eq!(runtime_args.version, Version::Detailed);
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
@@ -145,7 +145,7 @@ fn test_parse_cli_vcersion_4() {
     ];
     let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
-    assert_eq!(runtime_args.use_alpha, false);
+    assert!(!runtime_args.use_alpha);
     assert_eq!(runtime_args.version, Version::Fiducial);
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
@@ -175,7 +175,7 @@ fn test_parse_cli_vcersion_5() {
     ];
     let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
-    assert_eq!(runtime_args.use_alpha, false);
+    assert!(!runtime_args.use_alpha);
     assert_eq!(runtime_args.version, Version::GrayscaleFiducial);
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
@@ -195,7 +195,7 @@ fn test_parse_cli_from_file() {
     use tempfile::NamedTempFile;
     let mut temp_file = NamedTempFile::new().expect("failed to create temp file");
     let file_content = "Hello, world!";
-    write!(temp_file, "{}", file_content).expect("failed to write to temp file");
+    write!(temp_file, "{file_content}").expect("failed to write to temp file");
     let args = vec![
         "lifehash",
         "--in-file",
@@ -215,7 +215,7 @@ fn test_parse_cli_from_file() {
     ];
     let runtime_args = lifehash_bin::parse_cli_from(args).expect("Failed to parse CLI args");
     assert_eq!(runtime_args.module_size, 1);
-    assert_eq!(runtime_args.use_alpha, false);
+    assert!(!runtime_args.use_alpha);
     assert_eq!(runtime_args.version, Version::Version2);
     assert_eq!(runtime_args.output_file, PathBuf::from("output.png"));
     // Since a hex argument was provided, we expect `parse_input` to decode it.
