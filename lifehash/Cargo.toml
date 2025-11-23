@@ -1,0 +1,22 @@
+[package]
+name = "lifehash"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "A Lifehash implementation in Rust"
+license = "Apache-2.0"
+
+[lib]
+name="lifehash_lib"
+path="src/lib.rs"
+
+[dependencies]
+hex = "0.4.3"
+png = "0.17.16"
+sha2 = "0.10.8"
+
+[dev-dependencies]
+tempfile = "3.16.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(tarpaulin_include)"] }

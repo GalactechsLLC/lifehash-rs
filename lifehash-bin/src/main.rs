@@ -1,5 +1,5 @@
-use lifehash_lib::parse_cli;
-use lifehash_lib::run;
+use lifehash_bin::parse_cli;
+use lifehash_bin::run;
 use std::io::Error;
 
 #[cfg(not(tarpaulin_include))]
